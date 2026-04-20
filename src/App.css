@@ -1,0 +1,298 @@
+/* ── Reset & base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0d0d0d;
+  --surface: #161616;
+  --surface2: #1e1e1e;
+  --border: #2a2a2a;
+  --text: #e5e5e5;
+  --text-dim: #666;
+  --red: #e8002d;
+  --accent: #e8002d;
+  font-family: 'Formula1', 'Inter', system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── Layout ── */
+.app { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 24px;
+  height: 56px;
+  background: var(--surface);
+  border-bottom: 2px solid var(--red);
+  flex-shrink: 0;
+}
+
+.header-brand { display: flex; align-items: center; gap: 12px; }
+
+.f1-logo {
+  background: var(--red);
+  color: #fff;
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: -1px;
+  padding: 3px 8px;
+  border-radius: 2px;
+}
+
+.header-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--text-dim);
+}
+
+.app-main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow-y: auto;
+}
+
+.ctrl-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--text-dim);
+  padding: 14px 16px 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── Session selector ── */
+.session-selector { display: flex; align-items: center; gap: 12px; }
+.session-select {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  outline: none;
+}
+.session-select:focus { border-color: var(--red); }
+
+/* ── Driver selector ── */
+.driver-selector { padding-bottom: 4px; }
+
+.driver-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+}
+
+.driver-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--text);
+  padding: 7px 10px;
+  cursor: pointer;
+  font-size: 12px;
+  text-align: left;
+  transition: background 0.15s, border-color 0.15s;
+}
+.driver-btn:hover { background: var(--surface2); }
+.driver-btn.active {
+  background: var(--surface2);
+  border-color: var(--team-color, var(--red));
+}
+
+.team-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--team-color, #666);
+  flex-shrink: 0;
+}
+.acronym { font-weight: 700; font-size: 13px; letter-spacing: 1px; flex: 1; }
+.num { color: var(--text-dim); font-size: 11px; }
+
+/* ── Lap scrubber ── */
+.scrubber-panel { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+
+.lap-list-wrap { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+
+.lap-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.lap-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--text);
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 11px;
+  transition: background 0.15s;
+}
+.lap-btn:hover { background: var(--surface2); }
+.lap-btn.active { background: var(--surface2); border-color: var(--border); }
+.lap-btn.pb .lap-time { color: #a855f7; }
+
+.lap-num { font-weight: 700; width: 28px; flex-shrink: 0; color: var(--text-dim); }
+.lap-time { flex: 1; font-variant-numeric: tabular-nums; font-size: 12px; }
+.pb-tag {
+  font-size: 9px; font-weight: 700; letter-spacing: 1px;
+  color: #a855f7; border: 1px solid #a855f7;
+  padding: 1px 4px; border-radius: 2px;
+}
+
+/* ── Playback ── */
+.playback {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  flex-shrink: 0;
+}
+
+.play-btn {
+  background: var(--red);
+  border: none;
+  color: #fff;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: opacity 0.15s;
+}
+.play-btn:hover { opacity: 0.85; }
+
+.progress-range {
+  flex: 1;
+  -webkit-appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+  outline: none;
+  cursor: pointer;
+}
+.progress-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--red);
+  cursor: pointer;
+}
+.progress-pct { font-size: 11px; color: var(--text-dim); width: 34px; text-align: right; }
+
+/* ── Track area ── */
+.track-section {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.track-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.track-svg {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.track-placeholder {
+  color: var(--text-dim);
+  text-align: center;
+}
+
+/* ── Speed badge ── */
+.speed-badge {
+  position: absolute;
+  top: 20px; right: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+.speed-badge span { font-size: 12px; font-weight: 400; color: var(--text-dim); margin-left: 2px; }
+
+/* ── Legend ── */
+.legend {
+  position: absolute;
+  bottom: 20px; right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 14px;
+}
+.legend span { display: flex; align-items: center; gap: 6px; }
+
+/* ── Loading ── */
+.loading-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.spinner {
+  width: 36px; height: 36px;
+  border: 3px solid var(--border);
+  border-top-color: var(--red);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Scrollbars ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
