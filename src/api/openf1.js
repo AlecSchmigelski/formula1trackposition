@@ -1,4 +1,4 @@
-const BASE = 'https://api.openf1.org/v1';
+const BASE = '/openf1';
 
 async function get(path, params = {}) {
   const url = new URL(`${BASE}${path}`);
